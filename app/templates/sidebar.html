@@ -1,0 +1,52 @@
+<nav class="sidebar sidebar-offcanvas" id="sidebar">
+  <ul class="nav">
+    <li class="nav-item">
+      <a class="nav-link" href="{{ url_for('dashboard.index') }}">
+        <i class="bi bi-speedometer2 menu-icon"></i>
+        <span class="menu-title">Dashboard</span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="{{ url_for('alamat.index') }}">
+        <i class="bi bi-geo-alt-fill menu-icon"></i>
+        <span class="menu-title">Alamat</span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="{{ url_for('sanitasi.index') }}">
+        <i class="bi bi-water menu-icon"></i>
+        <span class="menu-title">Data Sanitasi</span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="{{ url_for('pasien.index') }}">
+        <i class="bi bi-people-fill menu-icon"></i>
+        <span class="menu-title">Data Pasien</span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="{{ url_for('idw.index') }}">
+        <i class="bi bi-bar-chart-line-fill menu-icon"></i>
+        <span class="menu-title">Proses IDW</span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="{{ url_for('cnn.index') }}">
+        <i class="bi bi-diagram-3-fill menu-icon"></i>
+        <span class="menu-title">Proses CNN</span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" href="{{ url_for('dsm.index') }}">
+        <i class="bi bi-map-fill menu-icon"></i>
+        <span class="menu-title">DSM</span>
+      </a>
+    </li>
+    <li class="nav-item mt-4">
+      <a class="nav-link text-danger" href="{{ url_for('auth.logout') }}">
+        <i class="bi bi-box-arrow-right menu-icon"></i>
+        <span class="menu-title">Logout</span>
+      </a>
+    </li>
+  </ul>
+</nav>

@@ -1,0 +1,505 @@
+{% extends 'layout_login.html' %}
+
+{% block content %}
+<div class="grid-container fluid">
+    <div class="grid-x grid-padding-x align-center align-middle" style="min-height: 100vh;">
+        <div class="cell small-12 medium-8 large-6 xlarge-4">
+            <div class="login-card">
+                <div class="login-header">
+                    <div class="login-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Selamat Datang</h3>
+                    <p>Silakan masuk ke akun Anda</p>
+                </div>
+                
+                <div class="login-body">
+                    {% with messages = get_flashed_messages(with_categories=true) %}
+                        {% if messages %}
+                            {% for category, message in messages %}
+                                <div class="alert-message {{ category }}" id="flash-message">
+                                    <i class="fas {% if category == 'alert' %}fa-exclamation-triangle{% elif category == 'success' %}fa-check-circle{% else %}fa-info-circle{% endif %}"></i>
+                                    <span>{{ message }}</span>
+                                    <button type="button" class="close-btn" onclick="closeAlert()">&times;</button>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    {% endwith %}
+                    
+                    <form method="POST" novalidate class="login-form">
+                        <div class="form-group">
+                            <label for="username" class="form-label">
+                                <i class="fas fa-user"></i>
+                                Username
+                            </label>
+                            <input type="text" 
+                                   id="username" 
+                                   name="username" 
+                                   class="form-input" 
+                                   placeholder="Masukkan username Anda"
+                                   required
+                                   autocomplete="username">
+                            <div class="input-border"></div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password" class="form-label">
+                                <i class="fas fa-lock"></i>
+                                Password
+                            </label>
+                            <div class="password-container">
+                                <input type="password" 
+                                       id="password" 
+                                       name="password" 
+                                       class="form-input" 
+                                       placeholder="Masukkan password Anda"
+                                       required
+                                       autocomplete="current-password">
+                                <button type="button" class="password-toggle" onclick="togglePassword()">
+                                    <i class="fas fa-eye" id="password-icon"></i>
+                                </button>
+                            </div>
+                            <div class="input-border"></div>
+                        </div>
+                        
+                        <button type="submit" class="login-btn">
+                            <span class="btn-text">Masuk</span>
+                            <div class="btn-loader">
+                                <i class="fas fa-spinner fa-spin"></i>
+                            </div>
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="login-footer">
+                    <div class="footer-links">
+                        <a href="#" class="link">Lupa Password?</a>
+                        <span class="divider">|</span>
+                        <a href="#" class="link">Bantuan</a>
+                    </div>
+                    <p class="copyright">© 2024 WEB PKL. Semua hak dilindungi.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background-attachment: fixed;
+        overflow-x: hidden;
+    }
+
+    .grid-container.fluid {
+        max-width: 100%;
+        padding: 1rem;
+    }
+
+    .login-card {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        padding: 2.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        animation: slideUp 0.6s ease-out;
+        transition: all 0.3s ease;
+    }
+
+    .login-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .login-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .login-icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 1rem;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: pulse 2s infinite;
+    }
+
+    .login-icon i {
+        font-size: 2rem;
+        color: white;
+    }
+
+    @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+    }
+
+    .login-header h3 {
+        margin: 0 0 0.5rem;
+        color: #2c3e50;
+        font-size: 1.8rem;
+        font-weight: 600;
+    }
+
+    .login-header p {
+        margin: 0;
+        color: #7f8c8d;
+        font-size: 1rem;
+    }
+
+    .alert-message {
+        padding: 1rem;
+        border-radius: 12px;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        position: relative;
+        animation: slideDown 0.3s ease-out;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .alert-message.alert {
+        background: #fee;
+        border: 1px solid #fcc;
+        color: #c33;
+    }
+
+    .alert-message.success {
+        background: #efe;
+        border: 1px solid #cfc;
+        color: #3c3;
+    }
+
+    .alert-message.secondary {
+        background: #f5f5f5;
+        border: 1px solid #ddd;
+        color: #666;
+    }
+
+    .close-btn {
+        position: absolute;
+        right: 1rem;
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        cursor: pointer;
+        color: inherit;
+        opacity: 0.7;
+        transition: opacity 0.2s;
+    }
+
+    .close-btn:hover {
+        opacity: 1;
+    }
+
+    .form-group {
+        margin-bottom: 1.5rem;
+        position: relative;
+    }
+
+    .form-label {
+        display: block;
+        margin-bottom: 0.5rem;
+        color: #2c3e50;
+        font-weight: 500;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .form-label i {
+        width: 16px;
+        color: #667eea;
+    }
+
+    .form-input {
+        width: 100%;
+        padding: 1rem;
+        border: 2px solid #e1e8ed;
+        border-radius: 12px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: #fff;
+        outline: none;
+    }
+
+    .form-input:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        transform: translateY(-2px);
+    }
+
+    .password-container {
+        position: relative;
+    }
+
+    .password-toggle {
+        position: absolute;
+        right: 1rem;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: #7f8c8d;
+        cursor: pointer;
+        padding: 0.5rem;
+        border-radius: 6px;
+        transition: all 0.2s;
+    }
+
+    .password-toggle:hover {
+        background: #f8f9fa;
+        color: #667eea;
+    }
+
+    .input-border {
+        height: 2px;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        border-radius: 1px;
+        transform: scaleX(0);
+        transition: transform 0.3s ease;
+        margin-top: -2px;
+    }
+
+    .form-input:focus + .input-border {
+        transform: scaleX(1);
+    }
+
+    .login-btn {
+        width: 100%;
+        padding: 1rem;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        border: none;
+        border-radius: 12px;
+        color: white;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        margin-top: 1rem;
+    }
+
+    .login-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .login-btn:active {
+        transform: translateY(0);
+    }
+
+    .btn-text {
+        transition: opacity 0.3s;
+    }
+
+    .btn-loader {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .login-btn.loading .btn-text {
+        opacity: 0;
+    }
+
+    .login-btn.loading .btn-loader {
+        opacity: 1;
+    }
+
+    .login-footer {
+        text-align: center;
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #e1e8ed;
+    }
+
+    .footer-links {
+        margin-bottom: 1rem;
+    }
+
+    .link {
+        color: #667eea;
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: color 0.2s;
+    }
+
+    .link:hover {
+        color: #5a6fd8;
+        text-decoration: underline;
+    }
+
+    .divider {
+        margin: 0 1rem;
+        color: #bdc3c7;
+    }
+
+    .copyright {
+        margin: 0;
+        color: #7f8c8d;
+        font-size: 0.8rem;
+    }
+
+    @media screen and (max-width: 640px) {
+        .login-card {
+            padding: 1.5rem;
+            margin: 0.5rem;
+            border-radius: 16px;
+        }
+
+        .login-icon {
+            width: 60px;
+            height: 60px;
+        }
+
+        .login-icon i {
+            font-size: 1.5rem;
+        }
+
+        .login-header h3 {
+            font-size: 1.5rem;
+        }
+
+        .form-input {
+            padding: 0.875rem;
+        }
+
+        .login-btn {
+            padding: 0.875rem;
+            font-size: 1rem;
+        }
+
+        .divider {
+            display: none;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+    }
+
+    @media screen and (max-width: 480px) {
+        .grid-container.fluid {
+            padding: 0.5rem;
+        }
+
+        .login-card {
+            padding: 1rem;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .login-card,
+        .alert-message,
+        .form-input,
+        .login-btn {
+            animation: none;
+            transition: none;
+        }
+    }
+</style>
+
+<script>
+function togglePassword() {
+    const passwordInput = document.getElementById('password');
+    const passwordIcon = document.getElementById('password-icon');
+    
+    if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        passwordIcon.classList.remove('fa-eye');
+        passwordIcon.classList.add('fa-eye-slash');
+    } else {
+        passwordInput.type = 'password';
+        passwordIcon.classList.remove('fa-eye-slash');
+        passwordIcon.classList.add('fa-eye');
+    }
+}
+
+function closeAlert() {
+    const alertElement = document.getElementById('flash-message');
+    if (alertElement) {
+        alertElement.style.animation = 'slideUp 0.3s ease-out reverse';
+        setTimeout(() => {
+            alertElement.remove();
+        }, 300);
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.querySelector('.login-form');
+    const submitBtn = document.querySelector('.login-btn');
+    
+    form.addEventListener('submit', function() {
+        submitBtn.classList.add('loading');
+        submitBtn.disabled = true;
+        
+        setTimeout(() => {
+            submitBtn.classList.remove('loading');
+            submitBtn.disabled = false;
+        }, 2000);
+    });
+
+    const inputs = document.querySelectorAll('.form-input');
+    inputs.forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.classList.add('focused');
+        });
+        
+        input.addEventListener('blur', function() {
+            this.parentElement.classList.remove('focused');
+        });
+    });
+
+    setTimeout(() => {
+        const alertMessage = document.getElementById('flash-message');
+        if (alertMessage) {
+            alertMessage.style.animation = 'slideUp 0.3s ease-out reverse';
+            setTimeout(() => {
+                alertMessage.remove();
+            }, 300);
+        }
+    }, 5000);
+});
+</script>
+{% endblock %}

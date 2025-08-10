@@ -1,0 +1,5 @@
+from flask import Blueprint
+from app.routes.AuthRoute import auth_bp
+
+def register_routes(app):
+    app.register_blueprint(auth_bp)
